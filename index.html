@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Secure Runtime Monitor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background: #000;
+            color: #00ff00;
+            font-family: monospace;
+            padding: 14px;
+            font-size: 13px;
+            overflow: hidden;
+        }
+
+        .red {
+            color: #ff3b3b;
+        }
+
+        .yellow {
+            color: #ffd93b;
+        }
+
+        .cyan {
+            color: #00ffff;
+        }
+
+        .bar {
+            width: 100%;
+            background: #222;
+            height: 10px;
+            margin: 10px 0;
+        }
+
+        .progress {
+            height: 10px;
+            width: 0%;
+            background: red;
+            transition: width .4s;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            50% {
+                opacity: 1
+            }
+
+            51%,
+            100% {
+                opacity: 0
+            }
+        }
+
+        .shake {
+            animation: shake .08s infinite;
+        }
+
+        @keyframes shake {
+            0% {
+                transform: translate(1px, 1px)
+            }
+
+            50% {
+                transform: translate(-1px, -1px)
+            }
+
+            100% {
+                transform: translate(1px, -1px)
+            }
+        }
+
+        .flash {
+            background: #300;
+        }
+
+        .reveal {
+            display: none;
+            margin-top: 25px;
+            text-align: center;
+            font-size: 18px;
+            color: #00ffff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div style="display:flex;align-items:center;margin-bottom:12px;">
+        <img src="profile.jpg" style="width:60px;height:60px;border-radius:50%;
+              filter: blur(3px) grayscale(100%);
+              border:2px solid red;margin-right:12px;">
+        <div>
+            <div class="red">User Snapshot Detected</div>
+            <div class="yellow">Identity Verification In Progress…</div>
+        </div>
+    </div>
+
+    <div id="terminal"></div>
+    <div class="bar">
+        <div class="progress" id="progress"></div>
+    </div>
+
+    <div class="reveal" id="reveal">
+        GOT YOU! Priyanshi Bhavsar<br><br>
+        Your Account has been Hacked.<br><br>
+        — You are talking to <b>Meet</b> 😎
+    </div>
+
+    <script>
+        const t = document.getElementById("terminal");
+        const p = document.getElementById("progress");
+
+        const now = () => new Date().toLocaleTimeString();
+
+        const lines = [
+            () => `[${now()}] Initializing secure runtime...`,
+            () => `[${now()}] Loading threat definitions...`,
+            () => `[${now()}] User detected: Priyanshi`,
+            () => `[${now()}] Verifying active sessions...`,
+            () => `[${now()}] ⚠ WARNING: session anomaly`,
+            () => `[${now()}] Tracing source...`,
+            () => `[${now()}] IP: 172.16.xx.xx`,
+            () => `[${now()}] Device fingerprint mismatch`,
+            () => `[${now()}] 🔴 POSSIBLE ACCOUNT COMPROMISE`,
+            () => `[${now()}] Locking session...`,
+            () => `[${now()}] Running emergency scan...`,
+            () => `[${now()}] DO NOT CLOSE THIS PAGE`
+        ];
+
+        let i = 0;
+
+        function addLine(html, cls = "") {
+            const d = document.createElement("div");
+            if (cls) d.className = cls;
+            d.innerHTML = html + ' <span class="cursor">_</span>';
+            t.appendChild(d);
+            t.scrollTop = t.scrollHeight;
+        }
+
+        function run() {
+            if (i < lines.length) {
+                addLine(lines[i]());
+                p.style.width = Math.min(100, (i + 1) * 8) + "%";
+                if (i >= 6) document.body.classList.add("shake");
+                if (i === 8) document.body.classList.add("flash");
+                i++;
+                setTimeout(run, 550);
+            } else {
+                countdown(5);
+            }
+        }
+
+        function countdown(n) {
+            if (n > 0) {
+                addLine(`[${now()}] ⏳ Auto-recovery in ${n}s`, "yellow");
+                setTimeout(() => countdown(n - 1), 700);
+            } else {
+                finish();
+            }
+        }
+
+        function finish() {
+            document.body.classList.remove("shake", "flash");
+            addLine(`[${now()}] Scan complete. No real accounts affected.`, "cyan");
+            document.getElementById("reveal").style.display = "block";
+        }
+
+        run();
+    </script>
+
+</body>
+
+</html>
